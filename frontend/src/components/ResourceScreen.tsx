@@ -869,7 +869,8 @@ export function ResourceScreen({
             </div>
           </div>
         <div className="overflow-x-auto">
-          <table className="w-full table-fixed text-sm">
+          {/* atwal: on a phone, keep each column readable and let the card scroll sideways instead of squeezing to a few letters */}
+          <table className="w-full table-fixed text-sm" style={{ minWidth: visibleCols.length * 96 }}>
             <thead>
               <tr className="border-b border-zinc-200 text-left text-xs font-medium uppercase tracking-wider text-zinc-500">
                 {visibleCols.map((c, i) => (
