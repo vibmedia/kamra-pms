@@ -286,7 +286,7 @@ function LanguageToggle() {
         aria-label={t("Language")}
         value={lang}
         onChange={(e) => setLang(e.target.value)}
-        className="max-w-[6rem] cursor-pointer bg-transparent text-xs outline-none"
+        className="w-4 max-w-[6rem] cursor-pointer bg-transparent text-xs outline-none sm:w-auto"
       >
         {langs.map((l) => (
           <option key={l.code} value={l.code}>
@@ -783,7 +783,8 @@ export default function AppShell() {
               <Search className="size-4" aria-hidden />
             </button>
           </div>
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          {/* atwal: tighter gaps on a phone so the top bar fits 360 px */}
+          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
             <NotificationBell property={property} />
             <LanguageToggle />
             {user ? <AccountMenu user={user} onSignOut={signOut} /> : null}

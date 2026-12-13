@@ -219,7 +219,8 @@ export default function Banquet() {
         </div>
       )}
 
-      <div className="flex gap-1 border-b border-zinc-200">
+      {/* atwal: the four tabs wrap on a 360 px phone instead of pushing the page sideways */}
+      <div className="flex flex-wrap gap-1 border-b border-zinc-200">
         {(
           [
             ["today", t("Needs chasing{urgent}", { urgent: urgent.length ? ` (${urgent.length})` : "" })],
