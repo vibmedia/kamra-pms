@@ -793,12 +793,13 @@ export function ResourceScreen({
               </select>
             ))}
             {config.dateFilter && (
-              <div className="flex items-center gap-1.5 text-sm text-zinc-500">
+              /* atwal: wrap and let the two date boxes shrink, so a 360 px phone does not slide sideways */
+              <div className="flex min-w-0 max-w-full flex-wrap items-center gap-1.5 text-sm text-zinc-500">
                 <span className="text-xs">{t(config.dateFilter.label)}</span>
                 <input
                   type="date"
                   aria-label={(`${t(config.dateFilter.label)} ${t("from")}`)}
-                  className="rounded-lg border border-zinc-300 bg-white px-2 py-1.5 text-sm"
+                  className="min-w-0 w-36 max-w-full rounded-lg border border-zinc-300 bg-white px-2 py-1.5 text-sm"
                   value={dateFrom}
                   onChange={(e) => setDateFrom(e.target.value)}
                 />
@@ -806,7 +807,7 @@ export function ResourceScreen({
                 <input
                   type="date"
                   aria-label={(`${t(config.dateFilter.label)} ${t("to")}`)}
-                  className="rounded-lg border border-zinc-300 bg-white px-2 py-1.5 text-sm"
+                  className="min-w-0 w-36 max-w-full rounded-lg border border-zinc-300 bg-white px-2 py-1.5 text-sm"
                   value={dateTo}
                   onChange={(e) => setDateTo(e.target.value)}
                 />
